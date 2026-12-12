@@ -120,6 +120,27 @@ describe('findTestCasesFromJunitXml', () => {
     ])
   })
 
+  it('should return test cases in nested test suites', () => {
+    const junitXml = parseJunitXml(`<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="root">
+    <testcase name="test1" time="1" file="file1"/>
+    <testsuite name="nested">
+      <testcase name="test2" time="2" file="file2"/>
+      <testsuite name="deeply nested">
+        <testcase name="test3" time="3" file="file3"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>`)
+
+    expect(findTestCasesFromJunitXml(junitXml)).toEqual<TestCase[]>([
+      { filename: 'file1', time: 1 },
+      { filename: 'file2', time: 2 },
+      { filename: 'file3', time: 3 },
+    ])
+  })
+
   it('should normalize file paths', () => {
     const junitXml = {
       testsuite: [

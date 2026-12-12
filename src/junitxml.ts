@@ -69,7 +69,7 @@ export const findTestCasesFromJunitXml = (junitXml: JunitXml): TestCase[] => {
       yield toTestCase(junitXmlTestCase)
     }
     for (const nestedTestSuite of testSuite.testsuite ?? []) {
-      visit(nestedTestSuite)
+      yield* visit(nestedTestSuite)
     }
   }
 
